@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="language-switcher">
+        <a href="#en" class="lang-btn active" data-lang="en">EN</a>
+        <a href="#az" class="lang-btn" data-lang="az">AZ</a>
+        <a href="#ru" class="lang-btn" data-lang="ru">RU</a>
+    </div>
+
+    <div class="container">
+        <form class="registration-form" id="registrationForm">
+            <h1 class="lang" data-en="Registration" data-az="Qeydiyyat" data-ru="Регистрация">Registration</h1>
+            
+            <div class="form-group">
+                <label for="fullname" class="lang" data-en="Full Name" data-az="Tam Ad" data-ru="Полное имя">Full Name</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="lang" data-en="Email" data-az="E-poçt" data-ru="Эл. почта">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="lang" data-en="Password" data-az="Şifrə" data-ru="Пароль">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password" class="lang" data-en="Confirm Password" data-az="Şifrəni Təsdiqlə" data-ru="Подтвердите пароль">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+            </div>
+
+            <button type="submit" class="submit-btn lang" data-en="Register" data-az="Qeydiyyatdan Keç" data-ru="Зарегистрироваться">Register</button>
+        </form>
+    </div>
+
+    <script>
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const langElements = document.querySelectorAll('.lang');
+            
+            // Set initial language from URL hash or default to English
+            let currentLang = window.location.hash.substring(1) || 'en';
+            updateLanguage(currentLang);
+            
+            // Add click event listeners to language buttons
+            langButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const lang = this.getAttribute('data-lang');
+                    updateLanguage(lang);
+                    window.location.hash = lang;
+                });
+            });
+            
+            function updateLanguage(lang) {
+                // Update active button
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+                });
+                
+                // Update all translatable elements
+                langElements.forEach(element => {
+                    const translation = element.getAttribute(`data-${lang}`);
+                    if (translation) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.placeholder = translation;
+                        } else {
+                            element.textContent = translation;
+                        }
+                    }
+                });
+            }
+            
+            // Handle back/forward browser buttons
+            window.addEventListener('hashchange', function() {
+                const lang = window.location.hash.substring(1);
+                if (['en', 'az', 'ru'].includes(lang)) {
+                    updateLanguage(lang);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
